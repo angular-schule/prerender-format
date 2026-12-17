@@ -6,6 +6,10 @@
 
 **Nice looking URLs and flawless SEO for your prerendered Angular app: `blog/my-article.html` instead of `blog/my-article/index.html`, no more trailing slash redirects! 🚀**
 
+> **Angular CLI 22.3 or later:** The option `prerender.format` is built into Angular, and you don't need this package.
+> Set the builder back to `@angular/build:application`, keep `"prerender": { "format": "file" }` in your `angular.json` and uninstall the package with `npm uninstall @angular-schule/prerender-format`.
+> This package is for Angular 22.0 to 22.2.
+
 **Table of contents:**
 
 1. [💡 Why?](#why)
@@ -41,9 +45,8 @@ The same route becomes `blog/my-article.html`, and hosts like Cloudflare Pages s
 - **Old links keep working:** addresses with a trailing slash redirect to the address without it (measured on Cloudflare Pages, see [Hosts](#hosts)).
 
 The idea comes from [angular/angular-cli#29173](https://github.com/angular/angular-cli/issues/29173), which asks for an option to write `<route>.html` instead of `<route>/index.html`.
-The pull request [angular/angular-cli#34180](https://github.com/angular/angular-cli/pull/34180) adds the same option to Angular itself: `prerender.format` with `'directory'` or `'file'`.
-The builder is a stopgap: developed and tested for Angular 22, until Angular has a built-in option and this package is no longer needed.
-If you want the option in Angular, please give the issue and the pull request a 👍.
+The pull request [angular/angular-cli#34180](https://github.com/angular/angular-cli/pull/34180) adds the same option to Angular itself: `prerender.format` with `'directory'` or `'file'`, available in Angular CLI 22.3.
+This builder brings the option to Angular 22.0 to 22.2.
 
 **Read more:** [Static Angular SSR: Nice URLs and good SEO - you can't have both (but here's a fix!)](https://angular.schule/blog/2026-09-static-angular-ssr-trailing-slash)
 
